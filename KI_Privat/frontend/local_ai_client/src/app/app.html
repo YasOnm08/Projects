@@ -1,0 +1,9 @@
+<div class="layout">
+  <app-sidebar *ngIf="auth.isAuthenticated()"></app-sidebar>
+  <main class="main">
+    <router-outlet (activate)="hasActiveRoute.set(true)" (deactivate)="hasActiveRoute.set(false)"></router-outlet>
+    <ng-container *ngIf="!hasActiveRoute() && auth.isAuthenticated()">
+      <div class="empty-state">Select a chat or create a new one</div>
+    </ng-container>
+  </main>
+</div>

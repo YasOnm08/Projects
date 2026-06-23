@@ -1,0 +1,44 @@
+@if (isLoading()) {
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <span>Loading chat…</span>
+  </div>
+} @else {
+  <div class="messages" #messagesEl>
+    @for (msg of messages(); track $index) {
+      <div class="message" [class.user]="msg.role === 'user'" [class.assistant]="msg.role === 'assistant'">
+        @if (msg.role === 'assistant') {
+          <div class="bubble" [innerHTML]="msg.text | markdown"></div>
+        } @else {
+          <div class="bubble">{{ msg.text }}</div>
+        }
+      </div>
+    }
+    @if (isStreaming() && !streamingText()) {
+      <div class="message assistant">
+        <div class="bubble thinking">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+    }
+    @if (streamingText()) {
+      <div class="message assistant">
+        <div class="bubble streaming" [innerHTML]="streamingText() | markdown"></div>
+      </div>
+    }
+  </div>
+
+  <div class="input-area">
+    <textarea
+      [(ngModel)]="inputText"
+      (keydown)="onEnterPress($event)"
+      placeholder="Message… (Shift+Enter for new line)"
+      [disabled]="isStreaming()"
+    ></textarea>
+    <button
+      class="send-btn"
+      (click)="sendMessage()"
+      [disabled]="isStreaming() || !inputText.trim()"
+    >Send</button>
+  </div>
+}

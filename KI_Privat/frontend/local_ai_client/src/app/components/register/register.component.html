@@ -1,0 +1,26 @@
+<section class="auth-panel">
+  <h1>Register</h1>
+  <form (ngSubmit)="register()">
+    <label>
+      Username
+      <input [(ngModel)]="username" name="username" required />
+    </label>
+
+    <label>
+      Password
+      <input
+        [(ngModel)]="password"
+        name="password"
+        type="password"
+        required
+      />
+    </label>
+
+    <button type="submit" [disabled]="loading()">{{ loading() ? 'Signing up...' : 'Sign Up' }}</button>
+    <div class="error" *ngIf="error()">{{ error() }}</div>
+  </form>
+  <p class="auth-switch">
+    Already have an account?
+    <a routerLink="/login">Sign in</a>
+  </p>
+</section>
